@@ -1,7 +1,7 @@
 {
   "api_base": "https://89-125-188-100.nip.io",
   "github_repo": "silentvpn3/silentvpn3.github.io",
-  "updated_at": "2026-11-30T19:45:23Z",
+  "updated_at": "2026-12-04T16:55:14Z",
   "pc": {
     "version": "1.0.176",
     "filename": "Silent.VPN.Setup.1.0.176.exe",
@@ -9,10 +9,10 @@
     "download_url": "https://github.com/silentvpn3/silentvpn3.github.io/releases/download/v1.0.176/Silent.VPN.Setup.1.0.176.exe"
   },
   "android": {
-    "version": "1.0.176",
-    "filename": "SilentVPN-release-1.0.176.apk",
-    "size": 43539358,
-    "download_url": "https://github.com/silentvpn3/silentvpn3.github.io/releases/download/v1.0.176/SilentVPN-release-1.0.176.apk"
+    "version": "1.0.177",
+    "filename": "SilentVPN-release-1.0.177.apk",
+    "size": 43594412,
+    "download_url": "https://github.com/silentvpn3/silentvpn3.github.io/releases/download/v1.0.177/SilentVPN-release-1.0.177.apk"
   },
   "linux": {
     "version": "1.0.176",
