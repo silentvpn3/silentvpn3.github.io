@@ -827,7 +827,6 @@
     const cursor = stage.querySelector(".demo-cursor");
     const caption = stage.querySelector(".demo-caption");
     const active = stage.querySelector("[data-sub-active]");
-    const rolly = stage.querySelector("[data-sub-rolly]");
     const plans = stage.querySelector("[data-sub-plans]");
     const confirm = stage.querySelector("[data-sub-confirm]");
     const wait = stage.querySelector("[data-sub-wait]");
@@ -841,7 +840,6 @@
     while (!stopSignal.stopped) {
       setDrawerOpen(stage, true);
       active.hidden = true;
-      if (rolly) rolly.hidden = true;
       plans.hidden = true;
       confirm.hidden = true;
       wait.hidden = true;
@@ -860,12 +858,6 @@
       setCaption(caption, "Открываем раздел подписки");
       await sleep(1400);
       hideDrawerForPage(stage);
-      if (document.documentElement.dataset.paymentProvider === "rollypay" && rolly) {
-        rolly.hidden = false;
-        setCaption(caption, "Оплата через RollyPay");
-        await sleep(3200);
-        continue;
-      }
       active.hidden = false;
       setCaption(caption, "Подписка активна — можно оплатить заранее");
       await sleep(1500);
