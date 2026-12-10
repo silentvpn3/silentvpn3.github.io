@@ -263,7 +263,9 @@
   }
 
   function sleep(ms) {
-    return new Promise((r) => setTimeout(r, prefersReduced ? Math.min(ms, 40) : ms));
+    // Паузы ролика одинаковые на ПК и телефоне. Windows часто включает
+    // prefers-reduced-motion, и тогда каждый шаг схлопывался до 40 мс.
+    return new Promise((r) => setTimeout(r, ms));
   }
 
   function moveCursor(cursor, x, y) {
