@@ -238,7 +238,7 @@
   pointer-events: none;
   opacity: 0;
   filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
-  transition: opacity 0.2s ease;
+  transition: left 0.7s ease, top 0.7s ease, opacity 0.2s ease;
 }
 .demo-cursor.is-on { opacity: 1; }
 .demo-cursor svg { width: 22px; height: 22px; fill: #000; }
@@ -1151,6 +1151,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .demo-cursor { transition: none !important; }
   .demo-cursor::after { animation: none !important; }
 }
 

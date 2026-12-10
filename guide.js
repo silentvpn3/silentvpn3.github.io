@@ -611,14 +611,14 @@
       cursor.classList.add("is-on");
       const p = centerOf(toggle, stage);
       moveCursor(cursor, p.x - 36, p.y + 18);
-      await sleep(800);
+      await sleep(1800);
       if (stopSignal.stopped) break;
 
       setCaption(caption, "Меню слева: DNS и выбор сервера");
       await clickEl(cursor, openMenu, stage);
       if (menu) menu.hidden = false;
       if (dim) dim.hidden = false;
-      await sleep(650);
+      await sleep(1800);
       if (stopSignal.stopped) break;
 
       setCaption(caption, "Меню → DNS: «Как на сервере» или «Свой DNS»");
@@ -627,25 +627,25 @@
       if (dim) dim.hidden = true;
       if (main) main.hidden = true;
       if (dns) dns.hidden = false;
-      await sleep(700);
+      await sleep(2200);
       if (stopSignal.stopped) break;
 
       await clickEl(cursor, dnsCustom, stage);
       setDnsRadio(true);
       setCaption(caption, "Свой DNS: до 3 адресов через запятую");
-      await sleep(700);
+      await sleep(2200);
       if (stopSignal.stopped) break;
 
       setCaption(caption, "Подтверждение: «Использовать свой DNS»");
       await clickEl(cursor, dnsUse, stage);
       dnsDialog.hidden = false;
-      await sleep(550);
+      await sleep(2000);
       if (stopSignal.stopped) break;
 
       setCaption(caption, "Применить? Смена DNS после переподключения");
       await clickEl(cursor, dnsApply, stage);
       dnsDialog.hidden = true;
-      await sleep(500);
+      await sleep(1600);
       if (stopSignal.stopped) break;
 
       if (dns) dns.hidden = true;
@@ -659,7 +659,7 @@
       if (dim) dim.hidden = true;
       if (main) main.hidden = true;
       if (server) server.hidden = false;
-      await sleep(700);
+      await sleep(2200);
       if (stopSignal.stopped) break;
 
       await clickEl(cursor, server2, stage);
@@ -667,7 +667,7 @@
       server2.textContent = tr("● Сервер 2");
       server3.textContent = tr("○ Сервер 3");
       setCaption(caption, "Сервер 2 выбран; примените и переподключите VPN");
-      await sleep(1400);
+      await sleep(2600);
       if (stopSignal.stopped) break;
 
       if (server) server.hidden = true;
@@ -675,7 +675,7 @@
       if (menu) menu.hidden = false;
       if (dim) dim.hidden = false;
       if (menuServerLabel) menuServerLabel.textContent = tr("сервер 2");
-      await sleep(450);
+      await sleep(1800);
       if (stopSignal.stopped) break;
 
       if (menu) menu.hidden = true;
@@ -684,10 +684,10 @@
       const p2 = centerOf(toggle, stage);
       setCaption(caption, "Главный экран: включаем VPN");
       moveCursor(cursor, p2.x - 36, p2.y + 18);
-      await sleep(450);
+      await sleep(1400);
       if (stopSignal.stopped) break;
       moveCursor(cursor, p2.x, p2.y);
-      await sleep(250);
+      await sleep(900);
       cursor.classList.add("is-click");
       toggle.classList.add("is-connecting");
       status.textContent = tr("Подключение…");
@@ -699,7 +699,7 @@
       status.classList.add("is-on");
       status.textContent = tr("Подключено");
       setCaption(caption, "VPN подключён с новыми параметрами");
-      await sleep(1200);
+      await sleep(2200);
       if (stopSignal.stopped) break;
 
       setCaption(caption, "Выключаем тем же тумблером");
@@ -707,7 +707,7 @@
       toggle.classList.remove("is-on");
       status.classList.remove("is-on");
       status.textContent = tr("Отключено");
-      await sleep(1300);
+      await sleep(1800);
     }
   }
 
@@ -755,10 +755,10 @@
       openBtn.classList.add("is-hot");
       await clickEl(cursor, openBtn, stage);
       setCaption(caption, "Открываем исключения");
-      await sleep(400);
+      await sleep(1400);
       hideDrawerForPage(stage);
       list.hidden = false;
-      await sleep(500);
+      await sleep(1800);
       if (stopSignal.stopped) break;
 
       setCaption(caption, "Приложения: режим ЧС или БС");
@@ -766,14 +766,14 @@
       modeBlack.classList.remove("is-active");
       modeWhite.classList.add("is-active");
       if (hint) hint.textContent = tr("БС: только выбранные через VPN");
-      await sleep(700);
+      await sleep(2000);
       if (stopSignal.stopped) break;
 
       await clickEl(cursor, modeBlack, stage);
       modeBlack.classList.add("is-active");
       modeWhite.classList.remove("is-active");
       if (hint) hint.textContent = tr("ЧС: выбранные мимо VPN");
-      await sleep(700);
+      await sleep(2000);
       if (stopSignal.stopped) break;
 
       setCaption(caption, "«Выделить все» отмечает сразу весь список приложений");
@@ -796,7 +796,7 @@
         app.classList.add("is-hot");
         await clickEl(cursor, app, stage);
         app.querySelector(".demo-check")?.classList.add("is-on");
-        await sleep(450);
+        await sleep(1200);
         app.classList.remove("is-hot");
       }
       if (stopSignal.stopped) break;
@@ -806,7 +806,7 @@
       tabSites.classList.add("is-active");
       viewApps.hidden = true;
       viewSites.hidden = false;
-      await sleep(700);
+      await sleep(1800);
       if (stopSignal.stopped) break;
 
       setCaption(caption, "Здесь добавляются домены и IP, которые идут мимо VPN");
@@ -827,6 +827,7 @@
     const cursor = stage.querySelector(".demo-cursor");
     const caption = stage.querySelector(".demo-caption");
     const active = stage.querySelector("[data-sub-active]");
+    const rolly = stage.querySelector("[data-sub-rolly]");
     const plans = stage.querySelector("[data-sub-plans]");
     const confirm = stage.querySelector("[data-sub-confirm]");
     const wait = stage.querySelector("[data-sub-wait]");
@@ -840,6 +841,7 @@
     while (!stopSignal.stopped) {
       setDrawerOpen(stage, true);
       active.hidden = true;
+      if (rolly) rolly.hidden = true;
       plans.hidden = true;
       confirm.hidden = true;
       wait.hidden = true;
@@ -856,8 +858,14 @@
       openBtn.classList.add("is-hot");
       await clickEl(cursor, openBtn, stage);
       setCaption(caption, "Открываем раздел подписки");
-      await sleep(350);
+      await sleep(1400);
       hideDrawerForPage(stage);
+      if (document.documentElement.dataset.paymentProvider === "rollypay" && rolly) {
+        rolly.hidden = false;
+        setCaption(caption, "Оплата через RollyPay");
+        await sleep(3200);
+        continue;
+      }
       active.hidden = false;
       setCaption(caption, "Подписка активна — можно оплатить заранее");
       await sleep(1500);
