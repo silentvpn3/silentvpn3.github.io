@@ -1192,12 +1192,34 @@
 .install-step p + p { margin-top: 10px; }
 .router-architectures { display: grid; gap: 10px; margin-top: 8px; }
 .router-architectures strong { color: var(--fg); font-weight: var(--weight-emphasis); }
-.router-platform { margin-top: 24px; }
+.router-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 360px);
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.06);
+}
+.router-switch button {
+  min-height: 46px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-weight: var(--weight-emphasis);
+  cursor: pointer;
+}
+.router-switch button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+.router-switch button[aria-pressed="false"]:hover { background: var(--line); }
+.router-switch button:focus-visible { outline: 3px solid #3571de; outline-offset: 2px; }
+#router-guide [hidden] { display: none !important; }
+#router-guide h2 + [hidden] + p { margin-top: 0; }
+.router-platform { margin-top: 20px; }
 #view-openwrt .cmd-block + p { margin-top: 14px; }
 .router-help { margin-top: 16px; }
 .router-help summary { cursor: pointer; font-weight: var(--weight-emphasis); line-height: 1.5; }
 .router-help[open] summary { margin-bottom: 8px; }
-.router-platform + .router-platform { margin-top: 32px; }
 .router-platform + p { margin-top: 16px; }
 .router-platform h3 {
   font-family: var(--font-display);

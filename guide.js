@@ -135,6 +135,22 @@
     }
   }
 
+  const routerButtons = openwrtView.querySelectorAll("[data-router]");
+  const routerSections = openwrtView.querySelectorAll("[data-router-only]");
+
+  function selectRouter(platform) {
+    routerButtons.forEach((button) => {
+      button.setAttribute("aria-pressed", String(button.dataset.router === platform));
+    });
+    routerSections.forEach((section) => {
+      section.hidden = section.dataset.routerOnly !== platform;
+    });
+  }
+
+  routerButtons.forEach((button) => {
+    button.addEventListener("click", () => selectRouter(button.dataset.router));
+  });
+
   async function showView(name, { push = true } = {}) {
     if (switching) return;
     const viewName = viewMap[name] ? name : "home";
@@ -151,6 +167,7 @@
       view.hidden = true;
       view.classList.remove("is-leaving");
     });
+    if (target === openwrtView) selectRouter("openwrt");
     target.hidden = false;
     target.classList.add("is-entering");
     window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
