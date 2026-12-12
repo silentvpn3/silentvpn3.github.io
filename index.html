@@ -985,11 +985,10 @@
     </section>
 
     <div class="install-doc" id="router-guide">
-      <section class="install-step">
+      <section class="install-step" data-router-only="openwrt">
         <div class="guide-section-num">01</div>
         <h2>Подключитесь по SSH</h2>
         <p data-router-only="openwrt">Нужен OpenWrt 23.05 или новее с доступом по SSH.</p>
-        <p data-router-only="keenetic" hidden>В настройках роутера откройте «Общие настройки системы» → «Изменить набор компонентов». Установите «Поддержку открытых пакетов» (OPKG), затем настройте Entware.</p>
         <p>Откройте PowerShell или терминал на компьютере. В командах замените 192.168.1.1 на IP своего роутера.</p>
         <div class="router-platform" data-router-only="openwrt">
           <div class="cmd-block">
@@ -998,22 +997,9 @@
           </div>
           <p>Пароль — как в веб-панели роутера.</p>
         </div>
-        <div class="router-platform" data-router-only="keenetic" hidden>
-          <p>Используйте пароль Entware. Выберите команду с портом из журнала установки Entware.</p>
-          <p>Если порт 22:</p>
-          <div class="cmd-block">
-            <button type="button" class="cmd-copy" data-copy-cmd>Копировать</button>
-            <pre>ssh -p 22 root@192.168.1.1</pre>
-          </div>
-          <p>Если порт 222:</p>
-          <div class="cmd-block">
-            <button type="button" class="cmd-copy" data-copy-cmd>Копировать</button>
-            <pre>ssh -p 222 root@192.168.1.1</pre>
-          </div>
-        </div>
       </section>
 
-      <section class="install-step">
+      <section class="install-step" data-router-only="openwrt">
         <div class="guide-section-num">02</div>
         <h2>Установка</h2>
         <p>Выполните команду в SSH на роутере. Роутеру нужен интернет.</p>
@@ -1025,12 +1011,57 @@
         <details class="router-help">
           <summary>Ошибка сертификата HTTPS</summary>
           <p data-router-only="openwrt">Проверьте дату и время роутера и обновите корневые сертификаты OpenWrt.</p>
-          <p data-router-only="keenetic" hidden>Проверьте дату и время роутера и обновите корневые сертификаты Entware.</p>
           <p>Сайт перенаправляет HTTP на HTTPS, поэтому ошибка может повториться. При загрузке по HTTP скрипт могут подменить.</p>
           <div class="cmd-block">
             <button type="button" class="cmd-copy" data-copy-cmd>Копировать</button>
             <pre>wget -O /tmp/sv.sh http://silentvpn3.github.io/router-install.sh &amp;&amp; sh /tmp/sv.sh</pre>
           </div>
+        </details>
+      </section>
+
+      <section class="install-step" data-router-only="keenetic" hidden>
+        <div class="guide-section-num">01</div>
+        <h2>Запустите PowerShell в Windows</h2>
+        <p>Подключитесь к домашней сети Keenetic и выполните одну команду на компьютере. Нужны интернет и клиент OpenSSH.</p>
+        <div class="cmd-block">
+          <button type="button" class="cmd-copy" data-copy-cmd>Копировать</button>
+          <pre>&amp; ([scriptblock]::Create([Net.WebClient]::new().DownloadString('https://silentvpn3.github.io/keenetic-setup.ps1')))</pre>
+        </div>
+      </section>
+
+      <section class="install-step" data-router-only="keenetic" hidden>
+        <div class="guide-section-num">02</div>
+        <h2>Подтвердите установку</h2>
+        <p>Введите IP роутера, логин и пароль веб-панели. Установщик проверит память, подберёт компоненты и настроит OPKG и Entware. Перед возможной перезагрузкой он запросит подтверждение.</p>
+        <p>Когда появится запрос SSH, введите пароль Entware. При первой установке скрипт подскажет начальный пароль и предложит его сменить. Дождитесь адреса панели Silent VPN.</p>
+        <p>Если внутренней памяти недостаточно, понадобится USB-накопитель с разделом ext4. Установщик не форматирует диски.</p>
+        <details class="router-help">
+          <summary>Установка через SSH, если Entware уже есть</summary>
+          <p>Используйте пароль Entware. Выберите команду с портом из журнала установки Entware.</p>
+          <p>Если порт 22:</p>
+          <div class="cmd-block">
+            <button type="button" class="cmd-copy" data-copy-cmd>Копировать</button>
+            <pre>ssh -p 22 root@192.168.1.1</pre>
+          </div>
+          <p>Если порт 222:</p>
+          <div class="cmd-block">
+            <button type="button" class="cmd-copy" data-copy-cmd>Копировать</button>
+            <pre>ssh -p 222 root@192.168.1.1</pre>
+          </div>
+          <p>Выполните команду в SSH на роутере. Роутеру нужен интернет.</p>
+          <div class="cmd-block">
+            <button type="button" class="cmd-copy" data-copy-cmd>Копировать</button>
+            <pre>wget -O /tmp/sv.sh https://silentvpn3.github.io/router-install.sh &amp;&amp; sh /tmp/sv.sh</pre>
+          </div>
+          <details class="router-help">
+            <summary>Ошибка сертификата HTTPS</summary>
+            <p>Проверьте дату и время роутера и обновите корневые сертификаты Entware.</p>
+            <p>Сайт перенаправляет HTTP на HTTPS, поэтому ошибка может повториться. При загрузке по HTTP скрипт могут подменить.</p>
+            <div class="cmd-block">
+              <button type="button" class="cmd-copy" data-copy-cmd>Копировать</button>
+              <pre>wget -O /tmp/sv.sh http://silentvpn3.github.io/router-install.sh &amp;&amp; sh /tmp/sv.sh</pre>
+            </div>
+          </details>
         </details>
       </section>
 
@@ -1065,6 +1096,7 @@
           </div>
         </div>
         <div class="router-platform" data-router-only="keenetic" hidden>
+          <p>Команды удаления выполняйте в SSH Entware.</p>
           <div class="cmd-block">
             <button type="button" class="cmd-copy" data-copy-cmd>Копировать</button>
             <pre>wget -O /tmp/svk-rm.sh https://silentvpn3.github.io/keenetic-uninstall.sh &amp;&amp; sh /tmp/svk-rm.sh</pre>
@@ -1080,7 +1112,8 @@
       <section class="install-step">
         <div class="guide-section-num">05</div>
         <h2>Обновление</h2>
-        <p>Повторите команду из шага 02 по SSH, даже если у вас уже стоит 1.0.179. Аккаунт и настройки сохранятся.</p>
+        <p data-router-only="keenetic" hidden>Для повторной установки запустите команду из шага 01. Аккаунт и настройки сохранятся.</p>
+        <p data-router-only="openwrt">Повторите команду из шага 02 по SSH, даже если у вас уже стоит 1.0.179. Аккаунт и настройки сохранятся.</p>
         <div class="router-platform">
           <h3>Обновление через панель</h3>
           <p>Когда выйдет новая версия, внизу главного экрана панели появится кнопка обновления. Нажмите её и дождитесь завершения.</p>
@@ -2712,7 +2745,15 @@
         "Как установить": "How to install",
         "aarch64, arm, mipsel, x86_64": "aarch64, arm, mipsel, x86_64",
         "Установка на роутер": "Install on a router",
-        "В настройках роутера откройте «Общие настройки системы» → «Изменить набор компонентов». Установите «Поддержку открытых пакетов» (OPKG), затем настройте Entware.": "In the router web interface, open General system settings → Component options. Install Open Package support (OPKG), then set up Entware.",
+        "Запустите PowerShell в Windows": "Open PowerShell on Windows",
+        "Подключитесь к домашней сети Keenetic и выполните одну команду на компьютере. Нужны интернет и клиент OpenSSH.": "Connect to your home Keenetic network and run this command on your PC. You need internet access and the OpenSSH client.",
+        "Подтвердите установку": "Confirm installation",
+        "Введите IP роутера, логин и пароль веб-панели. Установщик проверит память, подберёт компоненты и настроит OPKG и Entware. Перед возможной перезагрузкой он запросит подтверждение.": "Enter the router IP and web panel credentials. Setup checks storage, selects components and configures OPKG and Entware. It asks for confirmation before a possible restart.",
+        "Когда появится запрос SSH, введите пароль Entware. При первой установке скрипт подскажет начальный пароль и предложит его сменить. Дождитесь адреса панели Silent VPN.": "When SSH prompts you, enter the Entware password. On first installation, setup shows the initial password and asks you to change it. Wait for the Silent VPN panel address.",
+        "Если внутренней памяти недостаточно, понадобится USB-накопитель с разделом ext4. Установщик не форматирует диски.": "If internal storage is insufficient, you need a USB drive with an ext4 partition. Setup never formats drives.",
+        "Установка через SSH, если Entware уже есть": "Install over SSH if Entware is already set up",
+        "Для повторной установки запустите команду из шага 01. Аккаунт и настройки сохранятся.": "To reinstall, run the command from step 01. Your account and settings are preserved.",
+        "Команды удаления выполняйте в SSH Entware.": "Run uninstall commands in the Entware SSH session.",
         "Скрипт проверит место на накопителе и оперативную память. Если памяти хватит, установка начнётся автоматически. Иначе скрипт остановится и покажет, сколько свободно и сколько нужно.": "The script checks storage and RAM. If both are sufficient, installation starts automatically. Otherwise, it stops and shows how much is available and how much is required.",
         "Повторите команду из шага 02 по SSH, даже если у вас уже стоит 1.0.179. Аккаунт и настройки сохранятся.": "Run the command from step 02 again over SSH, even if you already have 1.0.179. Your account and settings are preserved.",
         "Ошибка сертификата HTTPS": "HTTPS certificate error",
