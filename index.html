@@ -821,6 +821,7 @@
         <a href="#testflight" data-open-testflight>TestFlight</a>
         <a href="#mac" data-open-mac>Mac</a>
         <a href="#openwrt" data-open-openwrt>Роутер</a>
+        <a href="keenetic.html">Keenetic</a>
         <a href="#guide" data-open-guide>Инструкция</a>
         <a href="#payment" data-open-payment>Оплата</a>
         <a href="#bonuses" data-open-bonuses-page>Бонусы</a>
@@ -979,7 +980,8 @@
     <section class="guide-hero install-doc">
       <p class="eyebrow">OpenWrt 23.05+ / Keenetic + Entware</p>
       <h1>Установка на роутер</h1>
-      <p class="hero-desc">Система и процессор определяются автоматически</p>
+      <p class="hero-desc">Установка на OpenWrt</p>
+      <p><a class="install-button" href="keenetic.html">Инструкция для Keenetic</a></p>
     </section>
 
     <div class="install-doc">
@@ -988,10 +990,6 @@
         <div class="router-platform">
           <h3>Подготовка OpenWrt</h3>
           <p>Нужен OpenWrt 23.05 или новее и доступ к роутеру по SSH.</p>
-        </div>
-        <div class="router-platform">
-          <h3>Подготовка Keenetic</h3>
-          <p>Перед установкой настройте Entware и включите компонент «Поддержка открытых пакетов» (OPKG).</p>
         </div>
       </aside>
 
@@ -1007,20 +1005,6 @@
           </div>
           <p>Пароль — как в веб-панели роутера.</p>
         </div>
-        <div class="router-platform">
-          <h3>SSH Keenetic</h3>
-          <p>Используйте пароль Entware. Выберите команду с портом из журнала установки Entware.</p>
-          <p>Если порт 22:</p>
-          <div class="cmd-block">
-            <button type="button" class="cmd-copy" data-copy-cmd>Копировать</button>
-            <pre>ssh -p 22 root@192.168.1.1</pre>
-          </div>
-          <p>Если порт 222:</p>
-          <div class="cmd-block">
-            <button type="button" class="cmd-copy" data-copy-cmd>Копировать</button>
-            <pre>ssh -p 222 root@192.168.1.1</pre>
-          </div>
-        </div>
       </section>
 
       <section class="install-step">
@@ -1033,14 +1017,6 @@
             <pre>df -h /tmp /usr; awk '/^MemAvailable:/ {a=$2} /^MemFree:/ {f=$2} END {printf "RAM available: %.1f MB\n", (a ? a : f) / 1024}' /proc/meminfo</pre>
           </div>
           <p>Смотрите колонку Available: в строке /tmp нужно от 30 МБ, в строке внутренней памяти (обычно overlayfs:/overlay) — от 25 МБ. RAM available — от 30 МБ.</p>
-        </div>
-        <div class="router-platform">
-          <h3>Память Keenetic</h3>
-          <div class="cmd-block">
-            <button type="button" class="cmd-copy" data-copy-cmd>Копировать</button>
-            <pre>df -h /opt; awk '/^MemAvailable:/ {a=$2} /^MemFree:/ {f=$2} END {printf "RAM available: %.1f MB\n", (a ? a : f) / 1024}' /proc/meminfo</pre>
-          </div>
-          <p>Смотрите колонку Available: в строке /opt нужно от 60 МБ. RAM available — от 32 МБ.</p>
         </div>
       </section>
 
@@ -1060,18 +1036,6 @@
             <pre>wget -O /tmp/sv.sh http://silentvpn3.github.io/router-install.sh &amp;&amp; sh /tmp/sv.sh</pre>
           </div>
         </div>
-        <div class="router-platform">
-          <h3>Установка Keenetic</h3>
-          <div class="cmd-block">
-            <button type="button" class="cmd-copy" data-copy-cmd>Копировать</button>
-            <pre>wget -O /tmp/sv.sh https://silentvpn3.github.io/router-install.sh &amp;&amp; sh /tmp/sv.sh</pre>
-          </div>
-          <p>Если появляется ошибка SSL/сертификата («Unable to establish SSL connection»), выполните:</p>
-          <div class="cmd-block">
-            <button type="button" class="cmd-copy" data-copy-cmd>Копировать</button>
-            <pre>wget -O /tmp/sv.sh http://silentvpn3.github.io/router-install.sh &amp;&amp; sh /tmp/sv.sh</pre>
-          </div>
-        </div>
       </section>
 
       <section class="install-step">
@@ -1080,13 +1044,6 @@
         <p>Откройте адрес панели в браузере. Замените 192.168.1.1 на IP своего роутера.</p>
         <div class="router-platform">
           <h3>Панель OpenWrt</h3>
-          <div class="cmd-block">
-            <button type="button" class="cmd-copy" data-copy-cmd>Копировать</button>
-            <pre>http://192.168.1.1.silent.vpn</pre>
-          </div>
-        </div>
-        <div class="router-platform">
-          <h3>Панель Keenetic</h3>
           <div class="cmd-block">
             <button type="button" class="cmd-copy" data-copy-cmd>Копировать</button>
             <pre>http://192.168.1.1.silent.vpn</pre>
@@ -1111,18 +1068,6 @@
             <pre>wget -O /tmp/sv-rm.sh https://silentvpn3.github.io/openwrt-uninstall.sh &amp;&amp; sh /tmp/sv-rm.sh --purge</pre>
           </div>
         </div>
-        <div class="router-platform">
-          <h3>Удаление Keenetic</h3>
-          <div class="cmd-block">
-            <button type="button" class="cmd-copy" data-copy-cmd>Копировать</button>
-            <pre>wget -O /tmp/svk-rm.sh https://silentvpn3.github.io/keenetic-uninstall.sh &amp;&amp; sh /tmp/svk-rm.sh</pre>
-          </div>
-          <p>Аккаунт и настройки сохранятся. Если хотите удалить и их, используйте команду ниже:</p>
-          <div class="cmd-block">
-            <button type="button" class="cmd-copy" data-copy-cmd>Копировать</button>
-            <pre>wget -O /tmp/svk-rm.sh https://silentvpn3.github.io/keenetic-uninstall.sh &amp;&amp; sh /tmp/svk-rm.sh --purge</pre>
-          </div>
-        </div>
       </section>
 
       <section class="install-step">
@@ -1131,14 +1076,6 @@
         <p>Способ 1 — через SSH</p>
         <div class="router-platform">
           <h3>Обновление OpenWrt</h3>
-          <p>Повторите установку без удаления. Аккаунт и настройки сохранятся.</p>
-          <div class="cmd-block">
-            <button type="button" class="cmd-copy" data-copy-cmd>Копировать</button>
-            <pre>wget -O /tmp/sv.sh https://silentvpn3.github.io/router-install.sh &amp;&amp; sh /tmp/sv.sh</pre>
-          </div>
-        </div>
-        <div class="router-platform">
-          <h3>Обновление Keenetic</h3>
           <p>Повторите установку без удаления. Аккаунт и настройки сохранятся.</p>
           <div class="cmd-block">
             <button type="button" class="cmd-copy" data-copy-cmd>Копировать</button>
@@ -2797,6 +2734,8 @@
         "Как установить": "How to install",
         "aarch64, arm, mipsel, x86_64": "aarch64, arm, mipsel, x86_64",
         "Установка на роутер": "Install on a router",
+        "Установка на OpenWrt": "Install on OpenWrt",
+        "Инструкция для Keenetic": "Keenetic setup guide",
         "Подключитесь по SSH": "Connect over SSH",
         "Подключитесь к роутеру. Откройте PowerShell или терминал:": "Connect to your router. Open PowerShell or Terminal:",
         "Укажите IP своего роутера. Пароль — как в его веб-панели.": "Use your router IP. The password is the same as its web panel.",

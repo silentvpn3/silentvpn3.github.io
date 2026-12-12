@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Silent VPN на Keenetic</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="typography.css">
+  <style>
+    :root { color-scheme: light dark; }
+    body { margin: 0; color: CanvasText; background: Canvas; font: 1rem/1.6 var(--font-body); }
+    main { max-width: 46rem; margin-inline: auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font: 700 clamp(1.9rem, 5vw, 2.7rem)/1.2 var(--font-display); margin: 1.4rem 0 .75rem; }
+    h2 { font-size: 1.1rem; margin: 1.35rem 0 .3rem; }
+    p { margin: .35rem 0; }
+    pre { overflow-x: auto; background: ButtonFace; border-radius: .4rem; padding: .7rem .85rem; margin: .45rem 0; }
+    summary { cursor: pointer; margin-top: 1.2rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="./">← На главную</a>
+    <h1>Silent VPN на Keenetic</h1>
+    <p>Нужны KeeneticOS с поддержкой TUN и компонентом OPKG, настроенный Entware, 60 МБ на <code>/opt</code> и 32 МБ свободной RAM.</p>
+
+    <h2>Подключение по SSH</h2>
+    <p>Подключитесь к домашней сети. В команде укажите IP роутера и порт SSH Entware из журнала установки (обычно 22 или 222). Используйте пароль Entware.</p>
+    <pre><code>ssh -p 222 root@192.168.1.1</code></pre>
+
+    <h2>Установка и обновление</h2>
+    <p>Выполните на роутере и дождитесь сообщения «Готово».</p>
+    <pre><code>wget -O /tmp/sv.sh https://silentvpn3.github.io/router-install.sh &amp;&amp; sh /tmp/sv.sh</code></pre>
+    <p>Если 1.0.179 уже установлена, выполните ту же команду поверх. Аккаунт и настройки сохранятся. Обновление с тем же номером устанавливается через SSH.</p>
+
+    <h2>Вход</h2>
+    <p>Откройте <code>http://192.168.1.1.silent.vpn</code>, подставив IP роутера. Войдите с email и паролем Silent VPN и включите VPN.</p>
+    <p>Если при входе пишет «Сервер недоступен», откройте «Лог» на экране входа.</p>
+
+    <details>
+      <summary>Удаление с сохранением настроек</summary>
+      <pre><code>wget -O /tmp/svk-rm.sh https://silentvpn3.github.io/keenetic-uninstall.sh &amp;&amp; sh /tmp/svk-rm.sh</code></pre>
+    </details>
+  </main>
+</body>
+</html>
