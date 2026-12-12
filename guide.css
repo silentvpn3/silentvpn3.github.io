@@ -1193,6 +1193,10 @@
 .router-architectures { display: grid; gap: 10px; margin-top: 8px; }
 .router-architectures strong { color: var(--fg); font-weight: var(--weight-emphasis); }
 .router-platform { margin-top: 24px; }
+#view-openwrt .cmd-block + p { margin-top: 14px; }
+.router-help { margin-top: 16px; }
+.router-help summary { cursor: pointer; font-weight: var(--weight-emphasis); line-height: 1.5; }
+.router-help[open] summary { margin-bottom: 8px; }
 .router-platform + .router-platform { margin-top: 32px; }
 .router-platform + p { margin-top: 16px; }
 .router-platform h3 {

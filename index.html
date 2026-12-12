@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="typography.css?v=1">
-  <link rel="stylesheet" href="guide.css?v=28">
+  <link rel="stylesheet" href="guide.css?v=29">
   <style>
     :root {
       --bg: #ffffff;
@@ -983,24 +983,12 @@
     </section>
 
     <div class="install-doc">
-      <aside class="install-step" aria-label="Подготовка">
-        <h2>Подготовка</h2>
-        <div class="router-platform">
-          <h3>Подготовка OpenWrt</h3>
-          <p>Нужен OpenWrt 23.05 или новее и доступ к роутеру по SSH.</p>
-        </div>
-        <div class="router-platform">
-          <h3>Подготовка Keenetic</h3>
-          <p>Перед установкой настройте Entware и включите компонент «Поддержка открытых пакетов» (OPKG).</p>
-        </div>
-      </aside>
-
       <section class="install-step">
         <div class="guide-section-num">01</div>
         <h2>Подключитесь по SSH</h2>
         <p>Откройте PowerShell или терминал на компьютере. В командах замените 192.168.1.1 на IP своего роутера.</p>
         <div class="router-platform">
-          <h3>SSH OpenWrt</h3>
+          <h3>OpenWrt 23.05+</h3>
           <div class="cmd-block">
             <button type="button" class="cmd-copy" data-copy-cmd>Копировать</button>
             <pre>ssh root@192.168.1.1</pre>
@@ -1008,7 +996,8 @@
           <p>Пароль — как в веб-панели роутера.</p>
         </div>
         <div class="router-platform">
-          <h3>SSH Keenetic</h3>
+          <h3>Keenetic</h3>
+          <p>В настройках роутера откройте «Общие настройки системы» → «Изменить набор компонентов». Установите «Поддержку открытых пакетов» (OPKG), затем настройте Entware.</p>
           <p>Используйте пароль Entware. Выберите команду с портом из журнала установки Entware.</p>
           <p>Если порт 22:</p>
           <div class="cmd-block">
@@ -1025,74 +1014,36 @@
 
       <section class="install-step">
         <div class="guide-section-num">02</div>
-        <h2>Проверьте свободное место</h2>
-        <div class="router-platform">
-          <h3>Память OpenWrt</h3>
-          <div class="cmd-block">
-            <button type="button" class="cmd-copy" data-copy-cmd>Копировать</button>
-            <pre>df -h /tmp /usr; awk '/^MemAvailable:/ {a=$2} /^MemFree:/ {f=$2} END {printf "RAM available: %.1f MB\n", (a ? a : f) / 1024}' /proc/meminfo</pre>
-          </div>
-          <p>Смотрите колонку Available: в строке /tmp нужно от 30 МБ, в строке внутренней памяти (обычно overlayfs:/overlay) — от 25 МБ. RAM available — от 30 МБ.</p>
+        <h2>Установка</h2>
+        <p>Выполните команду в SSH на роутере. Для OpenWrt и Keenetic она одна. Роутеру нужен интернет.</p>
+        <div class="cmd-block">
+          <button type="button" class="cmd-copy" data-copy-cmd>Копировать</button>
+          <pre>wget -O /tmp/sv.sh https://silentvpn3.github.io/router-install.sh &amp;&amp; sh /tmp/sv.sh</pre>
         </div>
-        <div class="router-platform">
-          <h3>Память Keenetic</h3>
-          <div class="cmd-block">
-            <button type="button" class="cmd-copy" data-copy-cmd>Копировать</button>
-            <pre>df -h /opt; awk '/^MemAvailable:/ {a=$2} /^MemFree:/ {f=$2} END {printf "RAM available: %.1f MB\n", (a ? a : f) / 1024}' /proc/meminfo</pre>
-          </div>
-          <p>Смотрите колонку Available: в строке /opt нужно от 60 МБ. RAM available — от 32 МБ.</p>
-        </div>
+        <p>Скрипт проверит место на накопителе и оперативную память. Если памяти хватит, установка начнётся автоматически. Иначе скрипт остановится и покажет, сколько свободно и сколько нужно.</p>
+        <details class="router-help">
+          <summary>Ошибка сертификата HTTPS</summary>
+          <p>Проверьте дату и время роутера. Обновите корневые сертификаты в OpenWrt или Entware и повторите команду.</p>
+        </details>
       </section>
 
       <section class="install-step">
         <div class="guide-section-num">03</div>
-        <h2>Установка</h2>
-        <p>Роутеру нужен интернет. Скрипт сам проверит память, скачает сборку для вашего процессора и удалит временные файлы. Выполните и дождитесь «Готово»:</p>
-        <div class="router-platform">
-          <h3>Установка OpenWrt</h3>
-          <div class="cmd-block">
-            <button type="button" class="cmd-copy" data-copy-cmd>Копировать</button>
-            <pre>wget -O /tmp/sv.sh https://silentvpn3.github.io/router-install.sh &amp;&amp; sh /tmp/sv.sh</pre>
-          </div>
-          <p>Если появляется ошибка SSL/сертификата («Unable to establish SSL connection»), выполните:</p>
-          <div class="cmd-block">
-            <button type="button" class="cmd-copy" data-copy-cmd>Копировать</button>
-            <pre>wget -O /tmp/sv.sh http://silentvpn3.github.io/router-install.sh &amp;&amp; sh /tmp/sv.sh</pre>
-          </div>
+        <h2>Вход</h2>
+        <p>Откройте адрес панели в браузере. Замените 192.168.1.1 на IP своего роутера.</p>
+        <div class="cmd-block">
+          <button type="button" class="cmd-copy" data-copy-cmd>Копировать</button>
+          <pre>http://192.168.1.1.silent.vpn</pre>
         </div>
-        <div class="router-platform">
-          <h3>Установка Keenetic</h3>
-          <div class="cmd-block">
-            <button type="button" class="cmd-copy" data-copy-cmd>Копировать</button>
-            <pre>wget -O /tmp/sv.sh https://silentvpn3.github.io/router-install.sh &amp;&amp; sh /tmp/sv.sh</pre>
-          </div>
-          <p>Если HTTPS выдаёт ошибку сертификата, проверьте дату и время роутера и корневые сертификаты Entware.</p>
-        </div>
+        <p>Войдите в аккаунт Silent VPN. В «Исключениях» включите «Российские сервисы мимо VPN», затем включите VPN.</p>
+        <details class="router-help">
+          <summary>Keenetic сообщает «Сервер недоступен»</summary>
+          <p>Если панель открылась, но при входе пишет «Сервер недоступен», нажмите «Лог» на экране входа. Для диагностики нужны версия клиента, модель роутера и последние строки без пароля и токенов.</p>
+        </details>
       </section>
 
       <section class="install-step">
         <div class="guide-section-num">04</div>
-        <h2>Вход</h2>
-        <p>Откройте адрес панели в браузере. Замените 192.168.1.1 на IP своего роутера.</p>
-        <div class="router-platform">
-          <h3>Панель OpenWrt</h3>
-          <div class="cmd-block">
-            <button type="button" class="cmd-copy" data-copy-cmd>Копировать</button>
-            <pre>http://192.168.1.1.silent.vpn</pre>
-          </div>
-        </div>
-        <div class="router-platform">
-          <h3>Панель Keenetic</h3>
-          <div class="cmd-block">
-            <button type="button" class="cmd-copy" data-copy-cmd>Копировать</button>
-            <pre>http://192.168.1.1.silent.vpn</pre>
-          </div>
-        </div>
-        <p>Войдите в аккаунт Silent VPN. В «Исключениях» включите «Российские сервисы мимо VPN», затем включите VPN.</p>
-      </section>
-
-      <section class="install-step">
-        <div class="guide-section-num">05</div>
         <h2>Удаление</h2>
         <div class="router-platform">
           <h3>Удаление OpenWrt</h3>
@@ -1122,27 +1073,11 @@
       </section>
 
       <section class="install-step">
-        <div class="guide-section-num">06</div>
+        <div class="guide-section-num">05</div>
         <h2>Обновление</h2>
-        <p>Способ 1 — через SSH</p>
+        <p>Повторите команду из шага 02 по SSH, даже если у вас уже стоит 1.0.179. Аккаунт и настройки сохранятся.</p>
         <div class="router-platform">
-          <h3>Обновление OpenWrt</h3>
-          <p>Повторите установку без удаления. Аккаунт и настройки сохранятся.</p>
-          <div class="cmd-block">
-            <button type="button" class="cmd-copy" data-copy-cmd>Копировать</button>
-            <pre>wget -O /tmp/sv.sh https://silentvpn3.github.io/router-install.sh &amp;&amp; sh /tmp/sv.sh</pre>
-          </div>
-        </div>
-        <div class="router-platform">
-          <h3>Обновление Keenetic</h3>
-          <p>Повторите установку без удаления. Аккаунт и настройки сохранятся. Если 1.0.179 уже установлена, повторите команду по SSH.</p>
-          <div class="cmd-block">
-            <button type="button" class="cmd-copy" data-copy-cmd>Копировать</button>
-            <pre>wget -O /tmp/sv.sh https://silentvpn3.github.io/router-install.sh &amp;&amp; sh /tmp/sv.sh</pre>
-          </div>
-        </div>
-        <div class="router-platform">
-          <h3>Способ 2 — через панель</h3>
+          <h3>Обновление через панель</h3>
           <p>Когда выйдет новая версия, внизу главного экрана панели появится кнопка обновления. Нажмите её и дождитесь завершения.</p>
           <p>Во время установки обновления VPN временно отключится, затем подключится автоматически. Настройки и вход в аккаунт сохранятся.</p>
         </div>
@@ -2705,27 +2640,12 @@
         "Перейти к оплате": "Continue to payment",
         "Оплатите в платёжной системе и вернитесь в приложение. Дождитесь подтверждения платежа.": "Pay through the payment system and return to the app. Wait for payment confirmation.",
         "Подписка обновлена · 5 устройств": "Subscription updated · 5 devices",
-        "Если появляется ошибка SSL/сертификата («Unable to establish SSL connection»), выполните:": "If you get an SSL/certificate error (“Unable to establish SSL connection”), run:",
-        "Нужен OpenWrt 23.05 или новее и доступ к роутеру по SSH.": "You need OpenWrt 23.05 or later and SSH access to the router.",
-        "Подготовка OpenWrt": "Prepare OpenWrt",
-        "Подготовка Keenetic": "Prepare Keenetic",
         "Откройте PowerShell или терминал на компьютере. В командах замените 192.168.1.1 на IP своего роутера.": "Open PowerShell or Terminal on your computer. Replace 192.168.1.1 with your router IP in the commands.",
         "Пароль — как в веб-панели роутера.": "The password is the same as your router web panel.",
-        "SSH OpenWrt": "OpenWrt SSH",
         "Используйте пароль Entware. Выберите команду с портом из журнала установки Entware.": "Use your Entware password. Choose the command with the port shown in the Entware installation log.",
         "Если порт 22:": "For port 22:",
         "Если порт 222:": "For port 222:",
-        "SSH Keenetic": "Keenetic SSH",
-        "Память OpenWrt": "OpenWrt storage and RAM",
-        "Смотрите колонку Available: в строке /opt нужно от 60 МБ. RAM available — от 32 МБ.": "Check the Available column: at least 60 MB for /opt. RAM available must be at least 32 MB.",
-        "Память Keenetic": "Keenetic storage and RAM",
-        "Установка OpenWrt": "Install on OpenWrt",
-        "Установка Keenetic": "Install on Keenetic",
         "Откройте адрес панели в браузере. Замените 192.168.1.1 на IP своего роутера.": "Open the panel address in your browser. Replace 192.168.1.1 with your router IP.",
-        "Панель OpenWrt": "OpenWrt panel",
-        "Панель Keenetic": "Keenetic panel",
-        "Если HTTPS выдаёт ошибку сертификата, проверьте дату и время роутера и корневые сертификаты Entware.": "If HTTPS reports a certificate error, check the router’s date and time and Entware’s trusted root certificates.",
-        "Повторите установку без удаления. Аккаунт и настройки сохранятся. Если 1.0.179 уже установлена, повторите команду по SSH.": "Run the installer again. Your account and settings are preserved. If 1.0.179 is already installed, repeat the command over SSH.",
         "Войдите в аккаунт Silent VPN. В «Исключениях» включите «Российские сервисы мимо VPN», затем включите VPN.": "Sign in to your Silent VPN account. In Exclusions, enable “Russian services bypass VPN”, then turn VPN on.",
         "Удаление OpenWrt": "Uninstall from OpenWrt",
         "Данные входа и настройки сохранятся.": "Saved sign-in data and settings are preserved.",
@@ -2733,9 +2653,6 @@
         "Аккаунт и настройки сохранятся. Если хотите удалить и их, используйте команду ниже:": "Your account and settings are preserved. To remove them too, use the command below:",
         "Удаление Keenetic": "Uninstall from Keenetic",
         "Удалите старую версию:": "Remove the old version:",
-        "Обновление OpenWrt": "Update OpenWrt",
-        "Повторите установку без удаления. Аккаунт и настройки сохранятся.": "Repeat installation without uninstalling. Your account and settings are preserved.",
-        "Обновление Keenetic": "Update Keenetic",
         "Подготовка": "Preparation",
         "Инструкция": "Guide",
         "Оплата": "Payment",
@@ -2788,22 +2705,25 @@
         ". Настройки сохранятся; для их удаления добавьте": ". Settings are preserved; to remove them, add",
         "На OpenWrt подключитесь по SSH и удалите старую версию:": "On OpenWrt, connect over SSH and remove the old version:",
         "На Keenetic повторите общую команду установки без удаления: аккаунт и настройки сохранятся.": "On Keenetic, repeat the shared installation command without uninstalling: your account and settings are preserved.",
-        "Способ 2 — через панель": "Method 2 — from the panel",
 
-        "Перед установкой настройте Entware и включите компонент «Поддержка открытых пакетов» (OPKG).": "Before installation, set up Entware and enable the Open Package support (OPKG) component.",
         "Скрипт сам определяет OpenWrt или Keenetic, устанавливает нужные пакеты и выбирает сборку для вашего процессора. Команда установки ниже общая для обеих систем.": "The script detects OpenWrt or Keenetic, installs the required packages, and selects the build for your CPU. The installation command below is shared by both systems.",
         "Как установить": "How to install",
         "aarch64, arm, mipsel, x86_64": "aarch64, arm, mipsel, x86_64",
         "Установка на роутер": "Install on a router",
+        "Если панель открылась, но при входе пишет «Сервер недоступен», нажмите «Лог» на экране входа. Для диагностики нужны версия клиента, модель роутера и последние строки без пароля и токенов.": "If the panel opens but sign-in says the server is unavailable, open Log on the sign-in screen. For troubleshooting, share the client version, router model, and the last few log lines with passwords and tokens removed.",
+        "В настройках роутера откройте «Общие настройки системы» → «Изменить набор компонентов». Установите «Поддержку открытых пакетов» (OPKG), затем настройте Entware.": "In the router web interface, open General system settings → Component options. Install Open Package support (OPKG), then set up Entware.",
+        "Выполните команду в SSH на роутере. Для OpenWrt и Keenetic она одна. Роутеру нужен интернет.": "Run this command in the router’s SSH session. It works for both OpenWrt and Keenetic. The router needs internet access.",
+        "Скрипт проверит место на накопителе и оперативную память. Если памяти хватит, установка начнётся автоматически. Иначе скрипт остановится и покажет, сколько свободно и сколько нужно.": "The script checks storage and RAM. If both are sufficient, installation starts automatically. Otherwise, it stops and shows how much is available and how much is required.",
+        "Повторите команду из шага 02 по SSH, даже если у вас уже стоит 1.0.179. Аккаунт и настройки сохранятся.": "Run the command from step 02 again over SSH, even if you already have 1.0.179. Your account and settings are preserved.",
+        "Ошибка сертификата HTTPS": "HTTPS certificate error",
+        "Проверьте дату и время роутера. Обновите корневые сертификаты в OpenWrt или Entware и повторите команду.": "Check the router’s date and time. Update the trusted root certificates in OpenWrt or Entware and retry the command.",
+        "Keenetic сообщает «Сервер недоступен»": "Keenetic shows “Server unavailable”",
+        "Обновление через панель": "Update from the panel",
         "Подключитесь по SSH": "Connect over SSH",
         "Подключитесь к роутеру. Откройте PowerShell или терминал:": "Connect to your router. Open PowerShell or Terminal:",
         "Укажите IP своего роутера. Пароль — как в его веб-панели.": "Use your router IP. The password is the same as its web panel.",
-        "Проверьте свободное место": "Check free space",
         "Выполните на роутере:": "Run on the router:",
-        "Смотрите колонку Available: в строке /tmp нужно от 30 МБ, в строке внутренней памяти (обычно overlayfs:/overlay) — от 25 МБ. RAM available — от 30 МБ.": "Check the Available column: at least 30 MB for /tmp and 25 MB for internal storage (usually overlayfs:/overlay). RAM available must be at least 30 MB.",
         "Установка": "Install",
-        "Роутеру нужен интернет. Скрипт сам проверит память, скачает сборку для вашего процессора и удалит временные файлы. Выполните и дождитесь «Готово»:": "The router needs internet access. The script checks memory, downloads the build for your CPU, and removes temporary files. Run and wait for “Done”:",
-        "Если появляется ошибка SSL/сертификата («Unable to establish SSL connection»), выполните:": "If you get an SSL/certificate error (“Unable to establish SSL connection”), run:",
         "Откройте": "Open",
         "(Где": "(Where",
         "это адрес вашего роутера, может быть другой)": "is your router’s address; yours may be different)",
@@ -2812,7 +2732,6 @@
         "Скопировано": "Copied",
         "Удаление": "Uninstall",
         "Обновление": "Update",
-        "Способ 1 — через SSH": "Method 1 — over SSH",
         "Подключитесь к роутеру по SSH и удалите старую версию:": "Connect to the router over SSH and remove the old version:",
         "Установите новую версию:": "Install the new version:",
         "После установки войдите в аккаунт и включите VPN.": "After installation, sign in and turn VPN on.",

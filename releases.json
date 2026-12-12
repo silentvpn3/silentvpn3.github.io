@@ -1,7 +1,7 @@
 {
   "api_base": "https://89-125-188-100.nip.io",
   "github_repo": "silentvpn3/silentvpn3.github.io",
-  "updated_at": "2026-12-12T12:56:09Z",
+  "updated_at": "2026-12-12T14:36:46Z",
   "pc": {
     "version": "1.0.179",
     "filename": "Silent.VPN.Setup.1.0.179.exe",
@@ -43,127 +43,131 @@
   "openwrt": {
     "version": "1.0.179",
     "filename": "silent-vpn-openwrt-1.0.179-aarch64.tar.gz",
-    "size": 6626721,
+    "size": 6627514,
     "download_url": "https://github.com/silentvpn3/silentvpn3.github.io/releases/download/v1.0.179/silent-vpn-openwrt-1.0.179-aarch64.tar.gz",
     "arches": {
       "aarch64": {
         "version": "1.0.179",
         "filename": "silent-vpn-openwrt-1.0.179-aarch64.tar.gz",
-        "size": 6626721,
+        "size": 6627514,
         "download_url": "https://github.com/silentvpn3/silentvpn3.github.io/releases/download/v1.0.179/silent-vpn-openwrt-1.0.179-aarch64.tar.gz",
-        "sha256": "20bd3c7709d730facdf90765665b6df21e7ea438af2e24f6ee8960f1fe4bf93b",
-        "unpacked_size": 17367040,
-        "build_id": "12b89d196413587a55bdd0601247a3877c18acc0121ae2b25b9e3f78b2d69258"
+        "sha256": "c6d6ee3e23875cd4a6ae45cc039aa9fdc78ba7d9612130faf371eaa9b3c99622",
+        "unpacked_size": 17362944,
+        "build_id": "84fbf5b5c2a67957cc796a17a1e186fa648b776155465b0de040c5044241403a",
+        "arch": "aarch64"
       },
       "arm": {
         "version": "1.0.179",
         "filename": "silent-vpn-openwrt-1.0.179-arm.tar.gz",
-        "size": 7065809,
+        "size": 7066028,
         "download_url": "https://github.com/silentvpn3/silentvpn3.github.io/releases/download/v1.0.179/silent-vpn-openwrt-1.0.179-arm.tar.gz",
-        "sha256": "157c73377ce942cd10c9cb0eb530bdca917416a2d952205c7763803b494500d6",
-        "unpacked_size": 18087936,
-        "build_id": "12b89d196413587a55bdd0601247a3877c18acc0121ae2b25b9e3f78b2d69258"
+        "sha256": "3a2d74b95b1dce35ae7e55e0587c19450a7c4fce8ae04419f6668167e6083427",
+        "unpacked_size": 18083840,
+        "build_id": "84fbf5b5c2a67957cc796a17a1e186fa648b776155465b0de040c5044241403a",
+        "arch": "arm"
       },
       "mipsel": {
         "version": "1.0.179",
         "filename": "silent-vpn-openwrt-1.0.179-mipsel.tar.gz",
-        "size": 6747854,
+        "size": 6748559,
         "download_url": "https://github.com/silentvpn3/silentvpn3.github.io/releases/download/v1.0.179/silent-vpn-openwrt-1.0.179-mipsel.tar.gz",
-        "sha256": "25dec3ec4865b8fabdf56e37bb6a0c93ba12e2f39392a7bb630d67b32c59481f",
-        "unpacked_size": 20250624,
-        "build_id": "12b89d196413587a55bdd0601247a3877c18acc0121ae2b25b9e3f78b2d69258"
+        "sha256": "50c1761c90e441cc2f6e029c7caa8a0cafb295adea7daa70e3e0b1ac104ac5ad",
+        "unpacked_size": 20246528,
+        "build_id": "84fbf5b5c2a67957cc796a17a1e186fa648b776155465b0de040c5044241403a",
+        "arch": "mipsel"
       },
       "x86_64": {
         "version": "1.0.179",
         "filename": "silent-vpn-openwrt-1.0.179-x86_64.tar.gz",
-        "size": 7360632,
+        "size": 7361215,
         "download_url": "https://github.com/silentvpn3/silentvpn3.github.io/releases/download/v1.0.179/silent-vpn-openwrt-1.0.179-x86_64.tar.gz",
-        "sha256": "69041c0f3e4c778f3404c643feb87fd679f1503c90aaae4523e0df166afc882d",
-        "unpacked_size": 18653184,
-        "build_id": "12b89d196413587a55bdd0601247a3877c18acc0121ae2b25b9e3f78b2d69258"
+        "sha256": "a4280be81f03da3764a6231a33ea965182ae9f540f2a0a64a7729a2fa42ebbad",
+        "unpacked_size": 18649088,
+        "build_id": "84fbf5b5c2a67957cc796a17a1e186fa648b776155465b0de040c5044241403a",
+        "arch": "x86_64"
       }
     }
   },
   "keenetic": {
     "version": "1.0.179",
     "filename": "silent-vpn-keenetic-1.0.179-aarch64.tar.gz",
-    "size": 7683812,
+    "size": 7681101,
     "download_url": "https://github.com/silentvpn3/silentvpn3.github.io/releases/download/v1.0.179/silent-vpn-keenetic-1.0.179-aarch64.tar.gz",
     "arches": {
       "aarch64": {
         "version": "1.0.179",
         "filename": "silent-vpn-keenetic-1.0.179-aarch64.tar.gz",
-        "size": 7683812,
+        "size": 7681101,
         "download_url": "https://github.com/silentvpn3/silentvpn3.github.io/releases/download/v1.0.179/silent-vpn-keenetic-1.0.179-aarch64.tar.gz",
-        "sha256": "90753f85abd07b0564f1fdc8858eeb7fcf702526116d096273d8794e72a1def9",
-        "unpacked_size": 19954785,
-        "build_id": "e67dc54f8b91cdf02a6e66851336062d06558ad07a24bf3660f2147992e8a348",
+        "sha256": "ca8b8cf130457e200d64cb24cce2d633883b242e2e5c2015badf6bafae33300d",
+        "unpacked_size": 19954423,
+        "build_id": "12ce358abf5ad6a4b74b05e64884de43d3f20f2728c4009a0bb43745f1f786e5",
         "platform": "keenetic",
         "arch": "aarch64"
       },
       "armv7": {
         "version": "1.0.179",
         "filename": "silent-vpn-keenetic-1.0.179-armv7.tar.gz",
-        "size": 8111661,
+        "size": 8110815,
         "download_url": "https://github.com/silentvpn3/silentvpn3.github.io/releases/download/v1.0.179/silent-vpn-keenetic-1.0.179-armv7.tar.gz",
-        "sha256": "616e46293eb27284b13b7bec94edf6de333fe5ea4637bb16c57231a1dd59f754",
-        "unpacked_size": 20479069,
-        "build_id": "e67dc54f8b91cdf02a6e66851336062d06558ad07a24bf3660f2147992e8a348",
+        "sha256": "f4c60988f9ef7e601b6d174150243cced7b9e9ab4fa876bce94b5ef25bd5599c",
+        "unpacked_size": 20478707,
+        "build_id": "12ce358abf5ad6a4b74b05e64884de43d3f20f2728c4009a0bb43745f1f786e5",
         "platform": "keenetic",
         "arch": "armv7"
       },
       "armv5": {
         "version": "1.0.179",
         "filename": "silent-vpn-keenetic-1.0.179-armv5.tar.gz",
-        "size": 8150450,
+        "size": 8147398,
         "download_url": "https://github.com/silentvpn3/silentvpn3.github.io/releases/download/v1.0.179/silent-vpn-keenetic-1.0.179-armv5.tar.gz",
-        "sha256": "7ae59a5491ed9c013a1764209ac69402bec66dc94f25239979f6cdaa6420ac31",
-        "unpacked_size": 20675677,
-        "build_id": "e67dc54f8b91cdf02a6e66851336062d06558ad07a24bf3660f2147992e8a348",
+        "sha256": "59c3240387eafaefc900d922af60aabc492e67460b45f3ff2b05b2eb3988a68a",
+        "unpacked_size": 20675315,
+        "build_id": "12ce358abf5ad6a4b74b05e64884de43d3f20f2728c4009a0bb43745f1f786e5",
         "platform": "keenetic",
         "arch": "armv5"
       },
       "mipsel": {
         "version": "1.0.179",
         "filename": "silent-vpn-keenetic-1.0.179-mipsel.tar.gz",
-        "size": 7781992,
+        "size": 7780672,
         "download_url": "https://github.com/silentvpn3/silentvpn3.github.io/releases/download/v1.0.179/silent-vpn-keenetic-1.0.179-mipsel.tar.gz",
-        "sha256": "be5621a58800da72d9a9b3c35c9197e185a7aa7f81d2bfdea072cefd00f05c53",
-        "unpacked_size": 23231645,
-        "build_id": "e67dc54f8b91cdf02a6e66851336062d06558ad07a24bf3660f2147992e8a348",
+        "sha256": "ccc910ad81883b16175d49bd20b42768b7279e07edf697e7178cc49f1500a493",
+        "unpacked_size": 23231283,
+        "build_id": "12ce358abf5ad6a4b74b05e64884de43d3f20f2728c4009a0bb43745f1f786e5",
         "platform": "keenetic",
         "arch": "mipsel"
       },
       "mips": {
         "version": "1.0.179",
         "filename": "silent-vpn-keenetic-1.0.179-mips.tar.gz",
-        "size": 7834466,
+        "size": 7832943,
         "download_url": "https://github.com/silentvpn3/silentvpn3.github.io/releases/download/v1.0.179/silent-vpn-keenetic-1.0.179-mips.tar.gz",
-        "sha256": "362649155961aea8f7d2e02c20470182a65cb4d196d620b85f024ec19e14f64d",
-        "unpacked_size": 23231641,
-        "build_id": "e67dc54f8b91cdf02a6e66851336062d06558ad07a24bf3660f2147992e8a348",
+        "sha256": "53cd52a7db87fab0fcd9880b0d497d2cb933527c9bb62236b65965c61a4c32f9",
+        "unpacked_size": 23231279,
+        "build_id": "12ce358abf5ad6a4b74b05e64884de43d3f20f2728c4009a0bb43745f1f786e5",
         "platform": "keenetic",
         "arch": "mips"
       },
       "x86_64": {
         "version": "1.0.179",
         "filename": "silent-vpn-keenetic-1.0.179-x86_64.tar.gz",
-        "size": 8528360,
+        "size": 8525755,
         "download_url": "https://github.com/silentvpn3/silentvpn3.github.io/releases/download/v1.0.179/silent-vpn-keenetic-1.0.179-x86_64.tar.gz",
-        "sha256": "77c0b81b4426e8bfdbef8f260b517ddb223e9cd026fbe2c86f5033d515ea1114",
-        "unpacked_size": 21449823,
-        "build_id": "e67dc54f8b91cdf02a6e66851336062d06558ad07a24bf3660f2147992e8a348",
+        "sha256": "91db31ad23b46060da8905aa0761c48c40f455f10874b4d2d9a58eee07fa7f45",
+        "unpacked_size": 21445365,
+        "build_id": "12ce358abf5ad6a4b74b05e64884de43d3f20f2728c4009a0bb43745f1f786e5",
         "platform": "keenetic",
         "arch": "x86_64"
       },
       "i386": {
         "version": "1.0.179",
         "filename": "silent-vpn-keenetic-1.0.179-i386.tar.gz",
-        "size": 8211626,
+        "size": 8209436,
         "download_url": "https://github.com/silentvpn3/silentvpn3.github.io/releases/download/v1.0.179/silent-vpn-keenetic-1.0.179-i386.tar.gz",
-        "sha256": "5313bdcf704df631cf71e8d5e2da6affad01511b5155bdf32a71c5e0a4fc2f34",
-        "unpacked_size": 20487259,
-        "build_id": "e67dc54f8b91cdf02a6e66851336062d06558ad07a24bf3660f2147992e8a348",
+        "sha256": "9c040d8231836873f3c73ed5b2f010f30b2a20d6f85aeee2e61442d3fc2c4ad7",
+        "unpacked_size": 20486897,
+        "build_id": "12ce358abf5ad6a4b74b05e64884de43d3f20f2728c4009a0bb43745f1f786e5",
         "platform": "keenetic",
         "arch": "i386"
       }
