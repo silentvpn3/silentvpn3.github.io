@@ -1,11 +1,11 @@
 {
   "api_base": "https://89-125-188-100.nip.io",
   "github_repo": "silentvpn3/silentvpn3.github.io",
-  "updated_at": "2026-12-19T12:03:16Z",
+  "updated_at": "2026-12-19T13:30:22Z",
   "pc": {
     "version": "1.0.180",
     "filename": "Silent.VPN.Setup.1.0.180.exe",
-    "size": 84117936,
+    "size": 84116982,
     "download_url": "https://github.com/silentvpn3/silentvpn3.github.io/releases/download/v1.0.180/Silent.VPN.Setup.1.0.180.exe"
   },
   "android": {
@@ -17,25 +17,25 @@
   "linux": {
     "version": "1.0.180",
     "filename": "Silent.VPN.Setup.1.0.180.deb",
-    "size": 119569952,
+    "size": 119569846,
     "download_url": "https://github.com/silentvpn3/silentvpn3.github.io/releases/download/v1.0.180/Silent.VPN.Setup.1.0.180.deb"
   },
   "mac": {
     "version": "1.0.180",
     "filename": "Silent.VPN.Setup.1.0.180-x64.dmg",
-    "size": 140718838,
+    "size": 140717561,
     "download_url": "https://github.com/silentvpn3/silentvpn3.github.io/releases/download/v1.0.180/Silent.VPN.Setup.1.0.180-x64.dmg",
     "arches": {
       "x64": {
         "version": "1.0.180",
         "filename": "Silent.VPN.Setup.1.0.180-x64.dmg",
-        "size": 140718838,
+        "size": 140717561,
         "download_url": "https://github.com/silentvpn3/silentvpn3.github.io/releases/download/v1.0.180/Silent.VPN.Setup.1.0.180-x64.dmg"
       },
       "arm64": {
         "version": "1.0.180",
         "filename": "Silent.VPN.Setup.1.0.180-arm64.dmg",
-        "size": 134593246,
+        "size": 134593969,
         "download_url": "https://github.com/silentvpn3/silentvpn3.github.io/releases/download/v1.0.180/Silent.VPN.Setup.1.0.180-arm64.dmg"
       }
     }
