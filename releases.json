@@ -1,7 +1,7 @@
 {
   "api_base": "https://89-125-188-100.nip.io",
   "github_repo": "silentvpn3/silentvpn3.github.io",
-  "updated_at": "2026-12-23T13:17:58.438014+00:00",
+  "updated_at": "2026-12-23T13:51:42.325181+00:00",
   "pc": {
     "version": "1.0.180",
     "filename": "Silent.VPN.Setup.1.0.180.exe",
@@ -43,47 +43,47 @@
   "openwrt": {
     "version": "1.0.180",
     "filename": "silent-vpn-openwrt-1.0.180-aarch64.tar.gz",
-    "size": 6633439,
+    "size": 6633933,
     "download_url": "https://github.com/silentvpn3/silentvpn3.github.io/releases/download/v1.0.180/silent-vpn-openwrt-1.0.180-aarch64.tar.gz",
     "arches": {
       "aarch64": {
         "version": "1.0.180",
         "filename": "silent-vpn-openwrt-1.0.180-aarch64.tar.gz",
-        "size": 6633439,
+        "size": 6633933,
         "download_url": "https://github.com/silentvpn3/silentvpn3.github.io/releases/download/v1.0.180/silent-vpn-openwrt-1.0.180-aarch64.tar.gz",
-        "sha256": "eec03feb7d9c8d3cad7f860fa0e268ef643b23745d7ab1e690b516dafe617d9b",
+        "sha256": "93a670ad1c8063006eceecccbdd6965a4c0b33806a102df7f494be02369be019",
         "unpacked_size": 17391616,
-        "build_id": "c786f5bd2874d4b56e8d07393841eb1c59b3f8c3e5ee619fc1bd0c171657c847",
+        "build_id": "6cbbc2a5c25d876e7566bbdc276ba585b2126aaa0703399c6374d3dd0a5ff191",
         "arch": "aarch64"
       },
       "arm": {
         "version": "1.0.180",
         "filename": "silent-vpn-openwrt-1.0.180-arm.tar.gz",
-        "size": 7072405,
+        "size": 7072963,
         "download_url": "https://github.com/silentvpn3/silentvpn3.github.io/releases/download/v1.0.180/silent-vpn-openwrt-1.0.180-arm.tar.gz",
-        "sha256": "7d63b95468eacdf8c037fca80efa4508af5115310390ba459b4c985b91600e27",
+        "sha256": "954a904a2dd31b55501f93bb259b426435177866c31e5d4edcbf5a677d80ef3f",
         "unpacked_size": 18112512,
-        "build_id": "c786f5bd2874d4b56e8d07393841eb1c59b3f8c3e5ee619fc1bd0c171657c847",
+        "build_id": "6cbbc2a5c25d876e7566bbdc276ba585b2126aaa0703399c6374d3dd0a5ff191",
         "arch": "arm"
       },
       "mipsel": {
         "version": "1.0.180",
         "filename": "silent-vpn-openwrt-1.0.180-mipsel.tar.gz",
-        "size": 6756369,
+        "size": 6756933,
         "download_url": "https://github.com/silentvpn3/silentvpn3.github.io/releases/download/v1.0.180/silent-vpn-openwrt-1.0.180-mipsel.tar.gz",
-        "sha256": "be64aa753aa66b4ccd5bc538a698bd279ac1b0626a08d5d0d5c60c0ab23dc11d",
+        "sha256": "f61c16b318d684e14042c2c88c4ed38aeee84a7598e2adb438aec25b6224859f",
         "unpacked_size": 20275200,
-        "build_id": "c786f5bd2874d4b56e8d07393841eb1c59b3f8c3e5ee619fc1bd0c171657c847",
+        "build_id": "6cbbc2a5c25d876e7566bbdc276ba585b2126aaa0703399c6374d3dd0a5ff191",
         "arch": "mipsel"
       },
       "x86_64": {
         "version": "1.0.180",
         "filename": "silent-vpn-openwrt-1.0.180-x86_64.tar.gz",
-        "size": 7366924,
+        "size": 7367556,
         "download_url": "https://github.com/silentvpn3/silentvpn3.github.io/releases/download/v1.0.180/silent-vpn-openwrt-1.0.180-x86_64.tar.gz",
-        "sha256": "37b148707fd0c99309f8c16524d46b37553662259b4ea386ad4c35d9a6465739",
+        "sha256": "6b247e8f8b33baf5931840561e92a5e49285c7442c59445c969ab6096abce822",
         "unpacked_size": 18681856,
-        "build_id": "c786f5bd2874d4b56e8d07393841eb1c59b3f8c3e5ee619fc1bd0c171657c847",
+        "build_id": "6cbbc2a5c25d876e7566bbdc276ba585b2126aaa0703399c6374d3dd0a5ff191",
         "arch": "x86_64"
       }
     }
